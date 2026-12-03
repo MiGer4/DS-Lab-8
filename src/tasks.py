@@ -98,39 +98,24 @@ def CNN() -> Sequential:
         - Batch normalization and max pooling after each block
         - Dense layers with dropout for classification
     """
-    model = Sequential()
-
-    # Input Layer
-    
-    # First Convolutional Block with 128 filters
-
-    # Batch normalization
-
-    # Max pooling
-
-    
-    # Second Convolutional Block with 256 filters
-
-    # Batch normalization
-
-    # Max pooling
-
-    
-    # Third Convolutional Block with 512 filters
-
-    # Batch normalization
-
-    # Max pooling
-
-    
-    # Flatten and Dense Layers
-
-    # Dense layer with 1024 units and ReLU activation
-
-    # Dropout layer with rate 0.3
-
-    # Output Dense layer with 2 units and softmax activation. 2 classes: Cat and Dog
-    
+    model = Sequential(
+        [
+            Input(shape=(180, 180, 3)),
+            Conv2D(128, (3, 3), strides=(2, 2), padding="same", activation="relu"),
+            BatchNormalization(),
+            MaxPooling2D(pool_size=(3, 3), strides=(2, 2)),
+            Conv2D(256, (3, 3), strides=(2, 2), padding="same", activation="relu"),
+            BatchNormalization(),
+            MaxPooling2D(pool_size=(3, 3), strides=(2, 2)),
+            Conv2D(512, (3, 3), strides=(2, 2), padding="same", activation="relu"),
+            BatchNormalization(),
+            MaxPooling2D(pool_size=(3, 3), strides=(2, 2)),
+            Flatten(),
+            Dense(1024, activation="relu"),
+            Dropout(0.3),
+            Dense(2, activation="softmax"),
+        ]
+    )
     return model
 
 
@@ -146,19 +131,30 @@ def train(batch_size: int = 32, epochs: int = 10) -> Tuple[Sequential, Directory
         tuple: (trained_model, test_data)
     """
     # Load the data
-    train_data, val_data, test_data = ...
+    train_data, val_data, test_data = train_dataset(batch_size)
     
     # Create and compile the model
-    model = ...
+    model = CNN()
+    model.compile(
+        optimizer="adam",
+        loss="categorical_crossentropy",
+        metrics=["accuracy"],
+    )
 
     # Print model summary
-    print(...)
+    model.summary()
     
     # Train the model
-    history = model.fit(...)
+    model.fit(
+        train_data,
+        validation_data=val_data,
+        epochs=epochs,
+        callbacks=[IntervalLogger()],
+        verbose=0,
+    )
     
     # Evaluate on test set
-    test_loss, test_acc = model.evaluate(...)
+    _, test_acc = model.evaluate(test_data, verbose=0)
     print(f"Test accuracy: {test_acc:.4f}")
     
     # Return the model and test data

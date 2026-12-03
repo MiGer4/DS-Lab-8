@@ -5,3 +5,4 @@ tensorflow
 yapf
 requests
 tqdm
+pytest

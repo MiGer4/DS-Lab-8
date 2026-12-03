@@ -11,15 +11,21 @@ Before completing the task, you need to set up the development environment.
 
 ### Creating a Python Virtual Environment
 
+Use Python **3.14.2** for this project.
+
 1. For Windows:
    ```powershell
-   python -m venv venv
+   py -3.14 -m venv venv
+   .\venv\Scripts\python.exe --version
    ```
+   Confirm the output is `Python 3.14.2`.
 
 2. For Linux/macOS:
    ```bash
-   python3 -m venv venv
+   python3.14 -m venv venv
+   ./venv/bin/python --version
    ```
+   Confirm the output is `Python 3.14.2`.
 
 ### Activating the Virtual Environment
 
@@ -41,6 +47,16 @@ Before completing the task, you need to set up the development environment.
    ```bash
    pip install -r requirements.txt
    ```
+
+### Running Tests
+
+Run the test suite with the virtual environment's Python:
+
+```powershell
+.\venv\Scripts\python.exe -m pytest -W error
+```
+
+On Linux/macOS, use `./venv/bin/python -m pytest -W error`.
 
 ## Tasks
 
